@@ -1,0 +1,37 @@
+Code for saving interactive figures that have annotations.
+
+import os
+import pickle
+import matplotlib.pyplot as plt
+
+def save_figure_with_annotations(fig, save_folder, file):
+    # Ensure the folder exists
+    os.makedirs(save_folder, exist_ok=True)
+    
+    # Am not saving annotations anymore or cursors because I got an error. 
+    # TypeError: cannot pickle 'weakref.ReferenceType' object
+    # # Create a dictionary to store annotations
+    # annotations = []
+    
+    # # Loop through all axes and save annotations
+    # for ax in fig.axes:
+    #     print(f"Checking annotations in axis {ax}")
+    #     for artist in ax.texts:  # annotations are stored in ax.texts
+    #         print(f"Found annotation: {artist.get_text()}")
+    #         annotations.append(artist)
+            
+    # # If no annotations are found, print a message
+    # if not annotations:
+    #     print("No annotations found.")
+    
+    # # Save the figure and annotations together
+    # fig_data = {
+    #     'figure': fig,
+    #     'annotations': annotations
+    # }
+    
+    # Save to pickle file
+    file_path = os.path.join(save_folder, file)
+    with open(file_path, "wb") as f:
+        pickle.dump(fig_data, f)
+    print(f"Figure, curosrs, and annotations saved to {file_path}")
